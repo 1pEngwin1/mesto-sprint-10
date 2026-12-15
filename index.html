@@ -6,15 +6,14 @@
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="Mesto — фотографии любимых мест и статистика карточек." />
     <title>Mesto Russia</title>
-    <script type="module" crossorigin src="./assets/index-CsYkZq5K.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BjK4fwfO.css">
+    <script type="module" crossorigin src="./assets/index-CukmuIot.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpKgOrDK.css">
   </head>
   <body>
     <div class="page">
       <header class="header">
         <button class="logo-button" id="stats-trigger" type="button" aria-label="Открыть статистику карточек">
           <img class="logo" src="./assets/logo-C5QSHwpG.svg" alt="Mesto" />
-          <span class="logo-country">Russia</span>
         </button>
       </header>
 
@@ -57,9 +56,6 @@
       <li class="card">
         <div class="card__visual">
           <img class="card__image" alt="" />
-          <button class="card__info-button" type="button" aria-label="Информация о карточке">
-            <span aria-hidden="true">i</span>
-          </button>
           <button class="card__delete-button" type="button" aria-label="Удалить карточку">
             <img src="data:image/svg+xml,%3csvg%20width='18'%20height='19'%20viewBox='0%200%2018%2019'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M2.45787%2017.86C2.51882%2018.52%203.06735%2019%203.73778%2019H14.2615C14.9319%2019%2015.4804%2018.5%2015.5414%2017.86L16.7197%205.69995H1.27954L2.45787%2017.86Z'%20fill='white'/%3e%3cpath%20d='M16.7201%201.9H11.5801V1.26C11.5801%200.560001%2011.0113%200%2010.3002%200H7.72009C7.00903%200%206.44018%200.560001%206.44018%201.26V1.9H1.27991C0.568849%201.9%200%202.46%200%203.16C0%203.86001%200.568849%204.42001%201.27991%204.42001H16.7201C17.4312%204.42001%2018%203.86001%2018%203.16C18%202.46%2017.4312%201.9%2016.7201%201.9Z'%20fill='white'/%3e%3c/svg%3e" alt="" />
           </button>
@@ -100,7 +96,7 @@
             <input class="form__input" id="profile-about-input" name="about" type="text" minlength="2" maxlength="200" aria-describedby="profile-about-error" required />
             <span class="form__error" id="profile-about-error" aria-live="polite"></span>
           </div>
-          <button class="form__submit" type="submit" disabled>Сохранить</button>
+          <button class="form__submit popup__button_disabled" type="submit" disabled>Сохранить</button>
         </form>
       </div>
     </div>
@@ -112,10 +108,10 @@
         <form class="form" id="avatar-form" novalidate>
           <div class="form__field">
             <label for="avatar-input">Ссылка на изображение</label>
-            <input class="form__input" id="avatar-input" name="avatar" type="url" placeholder="https://..." aria-describedby="avatar-error" required />
+            <input class="form__input" id="avatar-input" name="avatar" type="url" pattern="https?://.+" data-error-message="Введите ссылку с http:// или https://." placeholder="https://..." aria-describedby="avatar-error" required />
             <span class="form__error" id="avatar-error" aria-live="polite"></span>
           </div>
-          <button class="form__submit" type="submit" disabled>Сохранить</button>
+          <button class="form__submit popup__button_disabled" type="submit" disabled>Сохранить</button>
         </form>
       </div>
     </div>
@@ -132,10 +128,10 @@
           </div>
           <div class="form__field">
             <label for="card-link-input">Ссылка на изображение</label>
-            <input class="form__input" id="card-link-input" name="link" type="url" placeholder="https://..." aria-describedby="card-link-error" required />
+            <input class="form__input" id="card-link-input" name="link" type="url" pattern="https?://.+" data-error-message="Введите ссылку с http:// или https://." placeholder="https://..." aria-describedby="card-link-error" required />
             <span class="form__error" id="card-link-error" aria-live="polite"></span>
           </div>
-          <button class="form__submit" type="submit" disabled>Создать</button>
+          <button class="form__submit popup__button_disabled" type="submit" disabled>Создать</button>
         </form>
       </div>
     </div>
@@ -144,8 +140,7 @@
       <div class="popup__container popup__container_type_confirm" role="dialog" aria-modal="true" aria-labelledby="delete-popup-title">
         <button class="popup__close" type="button" data-close aria-label="Закрыть окно">×</button>
         <h2 class="popup__title" id="delete-popup-title">Вы уверены?</h2>
-        <p class="popup__description">Карточка будет удалена с сервера.</p>
-        <button class="form__submit" id="delete-confirm-button" type="button">Удалить</button>
+        <button class="form__submit" id="delete-confirm-button" type="button">Да</button>
       </div>
     </div>
 
@@ -154,16 +149,6 @@
         <button class="popup__close" type="button" data-close aria-label="Закрыть окно">×</button>
         <img class="popup__image" id="popup-image" alt="" />
         <p class="popup__image-caption" id="popup-image-caption"></p>
-      </div>
-    </div>
-
-    <div class="popup" id="card-info-popup" aria-hidden="true">
-      <div class="popup__container popup__container_type_info" role="dialog" aria-modal="true" aria-labelledby="card-info-title">
-        <button class="popup__close" type="button" data-close aria-label="Закрыть окно">×</button>
-        <h2 class="popup__title" id="card-info-title">Информация о карточке</h2>
-        <dl class="stats-list" id="card-info-list"></dl>
-        <h3 class="stats-section-title">Лайкнули:</h3>
-        <ul class="chips-list" id="card-likers-list"></ul>
       </div>
     </div>
 
